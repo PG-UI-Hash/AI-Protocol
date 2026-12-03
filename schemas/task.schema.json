@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Protocol Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "title",
+    "status",
+    "created_by",
+    "scope",
+    "acceptance_criteria"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^TASK-[0-9]{3,}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "ready",
+        "in-progress",
+        "review",
+        "done",
+        "blocked",
+        "rejected"
+      ]
+    },
+    "created_by": {
+      "type": "string",
+      "enum": [
+        "human",
+        "gemini",
+        "claude",
+        "chatgpt"
+      ]
+    },
+    "assigned_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "human",
+        "gemini",
+        "claude",
+        "chatgpt",
+        null
+      ]
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
