@@ -1,0 +1,13 @@
+{
+  "name": "ai-protocol-github-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small authenticated server-side bridge between AI agents and the GitHub REST API.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node api/server.js"
+  }
+}
